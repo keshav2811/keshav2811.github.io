@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keshav Bhardwaj — AI/ML Engineer</title>
+<meta name="description" content="Keshav Bhardwaj: M.Tech AI/ML at LPU. Computer vision, deep learning and optimization projects with honest, test-set metrics.">
+<meta property="og:title" content="Keshav Bhardwaj — AI/ML Engineer">
+<meta property="og:description" content="Computer vision, deep learning and optimization projects with honest, test-set metrics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--card:#111114;--line:#232329;--text:#f3f1ec;--mute:#9a9aa3;--acc:#b388ff;--acc2:#7c4dff;--ok:#3ee08f;--cy:#58d3ed}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(14,14,17,.78);backdrop-filter:blur(12px)}
+nav .dot{width:26px;height:26px;border-radius:50%;background:var(--acc);margin:0 6px;box-shadow:0 0 18px var(--acc)}
+nav a{padding:8px 16px;border-radius:999px;font-size:15px;color:var(--mute);transition:.2s}
+nav a:hover,nav a.on{color:var(--text);background:#1f1f25}
+/* hero */
+#home{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.bigword{position:absolute;top:72px;left:50%;transform:translateX(-50%);font-family:Anton,sans-serif;font-size:clamp(90px,19vw,300px);line-height:1;letter-spacing:2px;white-space:nowrap;background:linear-gradient(180deg,var(--acc) 0%,var(--acc2) 55%,rgba(124,77,255,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;pointer-events:none;user-select:none}
+#net{position:absolute;left:62%;top:55%;transform:translate(-50%,-50%);width:min(560px,70vw);height:min(560px,70vw);z-index:1}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;width:100%;align-items:end;padding-top:120px}
+.hero h1{font-family:Anton,sans-serif;font-size:clamp(56px,8vw,118px);line-height:.92;text-transform:uppercase}
+.hero h1 .dotc{color:var(--acc)}
+.hello{font-size:26px;font-weight:600;margin-bottom:10px}
+.role{font-family:Anton,sans-serif;font-size:clamp(26px,3vw,38px);line-height:1.05;color:var(--acc);margin:14px 0 16px;text-transform:uppercase}
+.lead{max-width:460px;color:#d4d2cc;font-size:17px}
+.btns{display:flex;gap:12px;margin:26px 0 18px;flex-wrap:wrap}
+.btn{padding:14px 22px;border-radius:10px;font-weight:600;border:1px solid var(--line);transition:.2s}
+.btn.p{background:var(--acc);color:#0b0b0d;border-color:var(--acc)}
+.btn:hover{transform:translateY(-2px)}
+.where{color:var(--mute);font-size:14px}
+.stats{justify-self:end;text-align:right;display:flex;flex-direction:column;gap:18px}
+.stat b{display:block;font-family:Anton,sans-serif;font-size:clamp(48px,5vw,72px);line-height:1;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mute)}
+/* floating cursors */
+.cur{position:absolute;z-index:3;font:600 12px Inter;pointer-events:none;animation:float 7s ease-in-out infinite}
+.cur i{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid currentColor;transform:rotate(-30deg);margin-right:4px}
+.cur em{font-style:normal;padding:3px 8px;border-radius:5px;color:#0b0b0d;background:var(--c)}
+.cur em span{color:#0b0b0d}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+/* sections */
+section{padding:120px 0 40px}
+.kicker{color:var(--acc);font-size:13px;margin-bottom:10px}
+.h2{font-family:Anton,sans-serif;font-size:clamp(54px,8vw,120px);line-height:.95;text-transform:uppercase}
+.h2 .a{color:var(--acc)}
+.sechead{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:50px}
+.sechead p{color:#cfcdc7;font-size:17px}
+.mini{display:flex;gap:34px;margin-top:20px}
+.mini b{font-family:Anton,sans-serif;font-size:44px;display:block;line-height:1}
+.mini span{font-size:12px;color:var(--mute)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;transition:.25s}
+.card:hover{border-color:#3a3450;transform:translateY(-3px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.num{font-family:Anton,sans-serif;font-size:46px;color:var(--acc);line-height:1}
+.links a{font-weight:600;margin-left:16px;font-size:15px}
+.links a.live{color:var(--acc)}
+.ptitle{font-family:Anton,sans-serif;font-size:clamp(36px,4vw,54px);text-transform:uppercase;line-height:1;margin:6px 0 4px}
+.psub{color:var(--mute);font-size:14px;margin-bottom:18px}
+.desc{color:#d9d7d1;font-size:16px;margin-bottom:18px}
+.metrics{display:flex;gap:30px;flex-wrap:wrap;margin:18px 0}
+.metrics b{font-family:Anton,sans-serif;font-size:40px;display:block;line-height:1}
+.metrics span{font-size:12px;color:var(--mute)}
+ul.pts{list-style:none;margin:10px 0 18px}
+ul.pts li{position:relative;padding-left:20px;margin:7px 0;color:#d9d7d1;font-size:15px}
+ul.pts li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:12px 'JetBrains Mono',monospace;padding:5px 10px;border:1px solid var(--line);border-radius:7px;color:#cfcdc7;background:#0d0d10}
+.feature{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:start}
+.term{background:#0b0b0d;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:13px/1.9 'JetBrains Mono',monospace;min-height:290px}
+.term .bar{display:flex;gap:7px;margin-bottom:12px}.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a3a40}.term .bar i:first-child{background:var(--acc)}
+.term .l{opacity:0;animation:tl 10s infinite}
+@keyframes tl{0%{opacity:0}4%,88%{opacity:1}100%{opacity:0}}
+.c1{color:var(--cy)}.c2{color:var(--ok)}.c3{color:#d6c2ff}.c4{color:#ff8a80}
+.bars{margin:16px 0}
+.bars div{display:flex;align-items:center;gap:10px;font:12px 'JetBrains Mono',monospace;color:var(--mute);margin:6px 0}
+.bars div span{width:52px}
+.bars div b{height:9px;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--acc));display:block}
+.bars div em{font-style:normal;color:var(--text)}
+.warn{border-left:3px solid var(--acc);padding:10px 14px;background:#15121c;border-radius:0 10px 10px 0;font-size:14px;color:#d6d0e6;margin:14px 0}
+/* ribbon */
+.ribbon{margin:110px 0 20px;position:relative;height:150px}
+.rb{position:absolute;left:-5%;width:110%;white-space:nowrap;overflow:hidden;font-family:Inter;font-weight:700;font-size:30px;padding:12px 0}
+.rb.a{background:var(--acc);color:#0b0b0d;transform:rotate(-2.5deg);top:20px;z-index:2}
+.rb.b{background:#141418;color:#cfcdc7;transform:rotate(2deg);top:56px}
+.rb .t{display:inline-block;animation:mq 40s linear infinite}
+.rb.b .t{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* stack */
+.stack{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
+.orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
+.orbit .ring{position:absolute;border:1px solid #1f1f26;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.orbit .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--acc),var(--acc2));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0b0b0d;box-shadow:0 0 60px rgba(179,136,255,.45)}
+.orbit .core b{font-family:Anton;font-size:34px;line-height:1}.orbit .core span{font-size:12px}
+.orbit .rot{position:absolute;inset:0;animation:spin 60s linear infinite}
+.orbit .chip{position:absolute;transform:translate(-50%,-50%);font:12px Inter;padding:5px 11px;border-radius:999px;background:#141418;border:1px solid var(--line);white-space:nowrap;animation:spin 60s linear infinite reverse}
+.orbit .chip:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit .chip{animation:none}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cats .card{padding:24px;border-radius:16px}
+.cats .card.w{grid-column:span 2}
+.cats h4{font-size:17px;margin:12px 0 10px}
+.ico{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--acc);font:16px 'JetBrains Mono'}
+/* numbers */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpis .card{padding:24px;border-radius:16px}
+.kpis small{font:12px 'JetBrains Mono';color:var(--mute)}
+.kpis b{font-family:Anton;font-size:52px;display:block;line-height:1.1;margin:6px 0 8px}
+.kpis p{font-size:13px;color:var(--mute)}
+/* timeline */
+.tl{position:relative;margin:60px auto 0;max-width:900px}
+.tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--acc),#222)}
+.ti{display:grid;grid-template-columns:1fr 1fr;gap:60px;position:relative;margin-bottom:60px}
+.ti:after{content:"";position:absolute;left:50%;top:22px;width:16px;height:16px;border-radius:50%;background:var(--acc);transform:translateX(-50%);box-shadow:0 0 0 6px #09090b,0 0 20px var(--acc)}
+.ti .yr{font-family:Anton;font-size:76px;color:transparent;-webkit-text-stroke:1.5px var(--acc);text-align:right;line-height:1}
+.ti h3{font-size:22px}.ti .org{font:12px 'JetBrains Mono';color:var(--mute);margin:4px 0 8px}.ti p{color:#cfcdc7;font-size:15px}
+.badge{display:inline-block;margin-top:10px;font-size:11px;padding:2px 9px;border-radius:5px;background:var(--acc);color:#0b0b0d;font-weight:600}
+/* contact */
+#contact .card{text-align:center;padding:70px 30px;background:radial-gradient(ellipse at top,#1d1530,var(--card) 70%)}
+.cgrid{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.cgrid a{display:flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:#0d0d10;font-weight:500;transition:.2s}
+.cgrid a:hover{border-color:var(--acc);color:var(--acc)}
+footer{padding:50px 0 120px;text-align:center;color:var(--mute);font-size:13px}
+/* bottom pill */
+.pill{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;padding:7px 7px 7px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(14,14,17,.85);backdrop-filter:blur(12px);font:13px 'JetBrains Mono',monospace}
+.pill .g{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.pill a{background:var(--acc);color:#0b0b0d;font:600 14px Inter;padding:9px 16px;border-radius:9px}
+.tog{width:34px;height:18px;border-radius:9px;background:var(--acc);position:relative;cursor:pointer;border:0}
+.tog:after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.tog.off{background:#333}.tog.off:after{right:18px}
+body.nocur .cur{display:none}
+.badge-vk{position:fixed;left:18px;bottom:18px;z-index:50;width:42px;height:42px;border-radius:50%;background:#111114;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero,.sechead,.grid2,.feature,.stack,.ti{grid-template-columns:1fr}
+ .stats{justify-self:start;text-align:left;flex-direction:row;gap:26px}
+ .kpis{grid-template-columns:1fr 1fr}
+ .tl:before,.ti:after{display:none}.ti .yr{text-align:left;font-size:56px}.ti{gap:10px}
+ .cats{grid-template-columns:1fr}.cats .card.w{grid-column:auto}
+ nav a{padding:7px 10px;font-size:14px}
+ .cur{display:none}
+ #net{opacity:.35}
+ .pill>span:not(.g),.pill .tog{display:none}
+ .badge-vk{display:none}
+}
+</style>
+</head>
+<body>
+<nav><span class="dot"></span><a href="#home" class="on">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+<header id="home">
+  <div class="bigword">PORTFOLIO</div>
+  <canvas id="net"></canvas>
+  <div class="cur" style="left:40%;top:26%;--c:#ffb74d;color:#ffb74d;animation-delay:-1s"><i></i><em>Docs</em></div>
+  <div class="cur" style="left:47%;top:44%;--c:#ff6fae;color:#ff6fae;animation-delay:-3s"><i></i><em>Trainer</em></div>
+  <div class="cur" style="left:44%;top:70%;--c:#ffd54f;color:#ffd54f;animation-delay:-2s"><i></i><em>Augment</em></div>
+  <div class="cur" style="left:61%;top:60%;--c:#3ee08f;color:#3ee08f;animation-delay:-4s"><i></i><em>Fuzzy</em></div>
+  <div class="cur" style="left:77%;top:22%;--c:#58d3ed;color:#58d3ed;animation-delay:-5s"><i></i><em>Vision</em></div>
+  <div class="cur" style="left:84%;top:40%;--c:#ff6fae;color:#ff6fae;animation-delay:-2.5s"><i></i><em>GA</em></div>
+  <div class="cur" style="left:63%;top:80%;--c:#ffd54f;color:#ffd54f;animation-delay:-6s"><i></i><em>Evaluator</em></div>
+  <div class="cur" style="left:52%;top:88%;--c:#b388ff;color:#b388ff;animation-delay:-1.5s"><i></i><em>Leak-check</em></div>
+  <div class="wrap hero">
+    <div>
+      <div class="hello">Hello, I'm</div>
+      <h1>Keshav<br>Bhardwaj<span class="dotc">.</span></h1>
+      <div class="role">AI/ML Engineer<br>&amp; Vision Builder</div>
+      <p class="lead">I build computer-vision and deep-learning systems, and I test them honestly: leak-free splits, held-out test sets and metrics measured automatically in CI.</p>
+      <div class="btns"><a class="btn p" href="#work">View my work →</a><a class="btn" href="https://github.com/keshav2811" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="where mono">M.Tech AI/ML · LPU · Open to AI/ML roles</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>98.8</b><span class="mono">% best test accuracy</span></div>
+      <div class="stat"><b>04</b><span class="mono">ML projects</span></div>
+      <div class="stat"><b>72</b><span class="mono">automated tests</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="work" class="wrap">
+  <div class="sechead reveal">
+    <div><div class="kicker mono">Selected work</div><h2 class="h2">Models that<br><span class="a">hold up.</span></h2></div>
+    <div><p>Every number below was measured on data the model never saw during training, on a Kaggle T4 GPU or in GitHub Actions. Where an old result was too good to be true, I found the leak, fixed it and published the honest score.</p>
+      <div class="mini"><div><b>04</b><span class="mono">projects</span></div><div><b>02</b><span class="mono">leaks found &amp; fixed</span></div><div><b>05</b><span class="mono">CI pipelines</span></div></div></div>
+  </div>
+
+  <article class="card feature reveal">
+    <div>
+      <div class="term mono">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="l c1" style="animation-delay:.3s">$ python train.py --epochs 12</div>
+        <div class="l c2" style="animation-delay:.9s">60,000 train · 10,000 test · 28×28</div>
+        <div class="l c2" style="animation-delay:1.5s">conv32 → conv64 → dense128 → softmax</div>
+        <div class="l c3" style="animation-delay:2.1s">epoch 11 · val_loss stopped improving</div>
+        <div class="l c2" style="animation-delay:2.7s">✓ early stop · saved model.keras</div>
+        <div class="l c1" style="animation-delay:3.3s">$ evaluate --split test</div>
+        <div class="l c3" style="animation-delay:3.9s">test accuracy 98.81% · loss 0.0413</div>
+        <div class="l c2" style="animation-delay:4.5s">✓ 8/8 pytest passed (GitHub Actions)</div>
+        <div class="l c1" style="animation-delay:5.1s">$ streamlit run app.py</div>
+      </div>
+      <p class="mono" style="font-size:12px;color:var(--mute);margin-top:10px">Real numbers from GitHub Actions run 49132905684.</p>
+    </div>
+    <div>
+      <div class="ptop"><span class="num">01</span><div class="links"><a href="https://github.com/keshav2811/Digit-Recognizer" target="_blank" rel="noopener">View code ↗</a></div></div>
+      <div class="ptitle">Digit Recognizer</div>
+      <div class="psub">CNN · Streamlit app · 2025</div>
+      <p class="desc">A CNN trained on 70,000 MNIST handwritten digits, served in a Streamlit app that turns any photo or drawing into MNIST format before predicting.</p>
+      <div class="metrics"><div><b>98.81%</b><span class="mono">test accuracy</span></div><div><b>0.041</b><span class="mono">test loss</span></div><div><b>8/8</b><span class="mono">tests pass</span></div></div>
+      <ul class="pts">
+        <li>Preprocessing: auto-invert, crop, scale to 20 px, centre of mass, like real MNIST.</li>
+        <li>Validation split taken from training data; the test set is used once.</li>
+        <li>CI trains the model on every push and reports accuracy in the job summary.</li>
+      </ul>
+      <div class="tags"><span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>Streamlit</span><span>GitHub Actions</span></div>
+    </div>
+  </article>
+
+  <div class="grid2">
+    <article class="card reveal">
+      <div class="ptop"><span class="num">02</span><div class="links"><a href="https://github.com/keshav2811/skin-cancer-detection" target="_blank" rel="noopener">View code ↗</a></div></div>
+      <div class="ptitle">Skin Cancer CNN</div>
+      <div class="psub">Medical imaging · HAM10000 · 2025</div>
+      <p class="desc">Classifies dermatoscopic images into 7 lesion types. The original 96–99% accuracy came from a data leak, which I found and fixed.</p>
+      <div class="warn"><b>Audit:</b> oversampling before the split had copied <b>93%</b> of test images into training. The fixed pipeline splits by lesion, so no lesion appears in two splits.</div>
+      <div class="metrics"><div><b>~60%</b><span class="mono">balanced acc · 7 classes</span></div><div><b>68–76%</b><span class="mono">melanoma recall</span></div></div>
+      <ul class="pts">
+        <li>StratifiedGroupKFold split by lesion_id; oversampling only on training data.</li>
+        <li>Reports balanced accuracy, macro-F1 and melanoma recall against the majority baseline.</li>
+        <li>A regression test reproduces the old leak so it can't come back.</li>
+      </ul>
+      <div class="tags"><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>Pandas</span></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="ptop"><span class="num">03</span><div class="links"><a href="https://github.com/keshav2811/wildlife-species-id" target="_blank" rel="noopener">View code ↗</a></div></div>
+      <div class="ptitle">Wildlife ID</div>
+      <div class="psub">Transfer learning · PyTorch · 2025</div>
+      <p class="desc">A pretrained ResNet-50, fine-tuned end to end, identifies species from photos for biodiversity monitoring. It comes with a prediction CLI and a Streamlit app.</p>
+      <div class="bars">
+        <div><span>train</span><b style="width:62%"></b><em>565</em></div>
+        <div><span>val</span><b style="width:13%"></b><em>118</em></div>
+        <div><span>test</span><b style="width:14%"></b><em>128</em></div>
+      </div>
+      <div class="metrics"><div><b>100%</b><span class="mono">test accuracy (128/128)</span></div><div><b>0</b><span class="mono">duplicate images across splits</span></div></div>
+      <ul class="pts">
+        <li>Auto-created stratified splits with an overlap check; MD5 audit confirms no duplicates.</li>
+        <li>Albumentations augmentation, mixed precision, cosine schedule, early stopping.</li>
+        <li>11 end-to-end pytest tests run in CI.</li>
+      </ul>
+      <div class="tags"><span>PyTorch</span><span>ResNet-50</span><span>Albumentations</span><span>Streamlit</span></div>
+    </article>
+  </div>
+
+  <article class="card reveal" style="margin-top:22px">
+    <div class="feature">
+      <div>
+        <div class="ptop"><span class="num">04</span><div class="links"><a href="https://github.com/keshav2811/icu-bed-otimization-using-FL-and-GA" target="_blank" rel="noopener">View code ↗</a></div></div>
+        <div class="ptitle">ICU Bed Optimizer</div>
+        <div class="psub">Fuzzy logic + genetic algorithm · Cognitive CodeQuest 2025</div>
+        <p class="desc">Scores patient priority with fuzzy logic, then a genetic algorithm searches for the bed assignment that serves critical patients first while balancing staff workload.</p>
+        <ul class="pts">
+          <li>Sugeno-style fuzzy priority with corrected membership functions.</li>
+          <li>The GA permutes all 150 patients and is compared against a greedy baseline.</li>
+          <li>33 tests; importable module plus the fixed notebook.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>NumPy</span><span>Fuzzy logic</span><span>Genetic algorithms</span></div>
+      </div>
+      <div>
+        <div class="metrics" style="margin-top:56px"><div><b>+1.1%</b><span class="mono">priority score vs greedy</span></div><div><b>14×</b><span class="mono">more even workload</span></div></div>
+        <div class="bars">
+          <div><span>greedy</span><b style="width:80%"></b><em>4030.7</em></div>
+          <div><span>GA</span><b style="width:81%"></b><em>4076.3</em></div>
+        </div>
+        <div class="bars">
+          <div><span>greedy</span><b style="width:70%;background:#3a3a44"></b><em>2.34</em></div>
+          <div><span>GA</span><b style="width:5%"></b><em>0.17</em></div>
+        </div>
+        <p class="mono" style="font-size:12px;color:var(--mute)">Nurse-workload standard deviation (lower is fairer).</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="rb b"><span class="t">PyTorch • TensorFlow • OpenCV • Keras • Streamlit • GitHub Actions • Kaggle • NumPy • Pandas • PyTorch • TensorFlow • OpenCV • Keras • Streamlit • GitHub Actions • Kaggle • NumPy • Pandas • </span></div>
+  <div class="rb a"><span class="t">Computer vision ✦ Deep learning ✦ Transfer learning ✦ Honest evaluation ✦ Optimization ✦ Computer vision ✦ Deep learning ✦ Transfer learning ✦ Honest evaluation ✦ Optimization ✦ </span></div>
+</div>
+
+<section id="about" class="wrap">
+  <div class="sechead reveal">
+    <div><div class="kicker mono">Toolkit</div><h2 class="h2">My <span class="a">stack.</span></h2></div>
+    <p style="text-align:right">From notebook to tested, reproducible project: the tools I use every week.</p>
+  </div>
+  <div class="stack">
+    <div class="orbit reveal" id="orbit">
+      <div class="ring" style="width:56%;height:56%"></div><div class="ring" style="width:80%;height:80%"></div><div class="ring" style="width:100%;height:100%"></div>
+      <div class="core"><b>AI/ML</b><span>engineer</span></div>
+    </div>
+    <div class="cats">
+      <div class="card reveal"><div class="ico">◎</div><h4>Computer vision</h4><div class="tags"><span>CNNs</span><span>ResNet-50</span><span>OpenCV</span><span>Albumentations</span></div></div>
+      <div class="card reveal"><div class="ico">∿</div><h4>ML &amp; deep learning</h4><div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span></div></div>
+      <div class="card reveal"><div class="ico">⟁</div><h4>Optimization</h4><div class="tags"><span>Fuzzy logic</span><span>Genetic algorithms</span></div></div>
+      <div class="card reveal"><div class="ico">▤</div><h4>Data</h4><div class="tags"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span></div></div>
+      <div class="card w reveal"><div class="ico">⇪</div><h4>Ship &amp; test</h4><div class="tags"><span>Python</span><span>SQL</span><span>pytest</span><span>GitHub Actions</span><span>Streamlit</span><span>Kaggle GPUs</span><span>Git</span><span>Jupyter</span></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:120px" class="reveal">
+    <div class="kicker mono">By the numbers</div>
+    <h2 class="h2">Tested.<br><span class="a">Not guessed.</span></h2>
+  </div>
+  <div class="kpis" style="margin-top:40px">
+    <div class="card reveal"><small>Digit recognizer, test set</small><b>98.81%</b><p>MNIST accuracy, measured in CI</p></div>
+    <div class="card reveal"><small>Leaks found &amp; fixed</small><b>93%</b><p>of skin test images were training copies</p></div>
+    <div class="card reveal"><small>Automated tests</small><b>72</b><p>pytest cases across 5 repos, run in CI</p></div>
+    <div class="card reveal"><small>ICU workload spread</small><b>−93%</b><p>std 2.34 → 0.17 with the GA</p></div>
+  </div>
+
+  <div class="tl">
+    <div class="ti reveal"><div class="yr">2025</div><div><h3>M.Tech, AI &amp; Machine Learning</h3><div class="org">Lovely Professional University · 2025 – 2027</div><p>Deep learning, computer vision and soft computing.</p><span class="badge">Study</span></div></div>
+    <div class="ti reveal"><div class="yr">2025</div><div><h3>Cognitive CodeQuest</h3><div class="org">Hackathon project</div><p>ICU bed allocation with fuzzy logic and a genetic algorithm.</p><span class="badge" style="background:var(--ok)">Project</span></div></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="card reveal">
+    <div class="kicker mono">Contact</div>
+    <h2 class="h2">Let's build<br><span class="a">something.</span></h2>
+    <p style="color:#cfcdc7;margin-top:16px;font-size:17px">Open to AI/ML roles, internships and collaborations.</p>
+    <div class="cgrid">
+      <a href="mailto:keshav057379@gmail.com">✉ keshav057379@gmail.com</a>
+      <a href="tel:+917027071044">☏ +91 70270 71044</a>
+      <a href="https://www.linkedin.com/in/keshav-bhardwaj-557863204" target="_blank" rel="noopener">in LinkedIn</a>
+      <a href="https://github.com/keshav2811" target="_blank" rel="noopener">⌥ GitHub</a>
+      <a href="https://www.kaggle.com/keshavsharma28" target="_blank" rel="noopener">k Kaggle</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="mono">© <span id="yr"></span> Keshav Bhardwaj · built with plain HTML, CSS &amp; JS</footer>
+
+<div class="badge-vk">KB</div>
+<div class="pill"><span class="g"></span><span><b>8</b> agents live</span><button class="tog" id="tog" aria-label="Toggle floating labels"></button><span>agents on</span><a href="#contact">Hire me</a></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// neural net canvas
+(function(){const c=document.getElementById('net'),x=c.getContext('2d');let W,H,L=[];
+function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;
+ const layers=[4,7,7,5,3];L=layers.map((n,i)=>Array.from({length:n},(_,j)=>({x:W*(0.1+0.8*i/(layers.length-1)),y:H*(0.5+(j-(n-1)/2)*0.12)})));}
+size();addEventListener('resize',size);
+function draw(t){x.clearRect(0,0,W,H);
+ for(let i=0;i<L.length-1;i++)for(const a of L[i])for(const b of L[i+1]){const p=(Math.sin(t/900+a.y*.03+b.y*.02+i)+1)/2;x.strokeStyle=`rgba(179,136,255,${0.05+p*0.25})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
+ const k=(t/1400)%L.length;
+ L.forEach((ly,i)=>ly.forEach(n=>{const on=Math.max(0,1-Math.abs(i-k)*1.2);x.beginPath();x.arc(n.x,n.y,6+on*5,0,7);x.fillStyle=on>.1?`rgba(179,136,255,${.5+on*.5})`:'#1c1a24';x.fill();x.strokeStyle='#b388ff';x.lineWidth=1.5;x.stroke();if(on>.3){x.shadowColor='#b388ff';x.shadowBlur=20;x.fill();x.shadowBlur=0;}}));
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);})();
+// orbit chips
+(function(){const o=document.getElementById('orbit');const items=[['Python',28],['PyTorch',28],['OpenCV',28],['Keras',28],['TensorFlow',40],['NumPy',40],['Streamlit',40],['scikit-learn',40],['Pandas',40],['GitHub Actions',50],['Kaggle',50],['pytest',50],['Fuzzy logic',50],['GA',50],['ResNet-50',50]];
+ const rot=document.createElement('div');rot.className='rot';o.appendChild(rot);
+ const byR={};items.forEach(([n,r])=>(byR[r]=byR[r]||[]).push(n));
+ Object.entries(byR).forEach(([r,ns],k)=>ns.forEach((n,i)=>{const a=(i/ns.length)*Math.PI*2+k;const e=document.createElement('span');e.className='chip';e.textContent=n;e.style.left=(50+r*Math.cos(a))+'%';e.style.top=(50+r*Math.sin(a))+'%';rot.appendChild(e);}));
+ let ang=0;(function spin(){ang+=0.03;rot.style.transform=`rotate(${ang}deg)`;rot.querySelectorAll('.chip').forEach(c=>c.style.transform=`translate(-50%,-50%) rotate(${-ang}deg)`);requestAnimationFrame(spin);})();})();
+// reveal + nav highlight
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{let cur='home';['work','about','contact'].forEach(id=>{const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));});
+document.getElementById('tog').onclick=e=>{e.currentTarget.classList.toggle('off');document.body.classList.toggle('nocur');};
+</script>
+</body>
+</html>
